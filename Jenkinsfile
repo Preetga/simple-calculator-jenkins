@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     stages {
 
         stage('SCM Synchronization') {
@@ -14,26 +18,24 @@ pipeline {
         stage('Static Verification') {
             steps {
                 echo 'Checking Maven project...'
-                sh 'mvn validate'
+                sh '/opt/homebrew/bin/mvn -B validate'
             }
         }
 
         stage('Compilation & Automated Testing') {
             steps {
-                echo 'Compiling and testing the project...'
-                sh 'mvn clean package'
-            }
-
-            post {
-                always {
-                    echo 'Publishing JUnit test reports...'
-                    junit '**/target/surefire-reports/*.xml'
-                }
+                echo 'Compiling project and running JUnit tests...'
+                sh '/opt/homebrew/bin/mvn -B clean package'
             }
         }
     }
 
     post {
+        always {
+            junit allowEmptyResults: true,
+                  testResults: '**/target/surefire-reports/*.xml'
+        }
+
         success {
             echo 'CI Pipeline completed successfully!'
         }
