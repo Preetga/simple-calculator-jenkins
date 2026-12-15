@@ -13,7 +13,7 @@ public class Calculator {
     public static void main(String[] args) {
         Calculator c = new Calculator();
 
-        System.out.println("Addition: " + c.add(5, 8));
+        System.out.println("Addition: " + c.add(5, 3));
         System.out.println("Subtraction: " + c.subtract(5, 3));
     }
 }
